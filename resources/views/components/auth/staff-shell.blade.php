@@ -4,8 +4,8 @@
     $dir = config("locales.supported.{$locale}.dir", 'ltr');
     $displayName = \App\Support\BusinessSettingDisplayName::for($business, $locale);
     $colors = $business->themeColors();
-    $logoUrl = data_get($business->settings, 'theme.logo_url');
-    $hero = asset('images/plumber/hero.webp');
+    $logoUrl = data_get($business->settings, 'theme.logo_url') ?: 'images/services/logo.jpg';
+    $hero = asset('images/services/login-bg.jpg');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', $locale) }}" dir="{{ $dir }}" class="scroll-smooth"
@@ -46,12 +46,9 @@
             <div class="auth-glass-card p-5 sm:p-8">
                 @if ($showBrand)
                     <div class="auth-card-brand mb-5 sm:mb-6">
-                        @if ($logoUrl)
-                            <img src="{{ asset($logoUrl) }}" alt="" class="auth-card-brand__logo" width="56" height="56">
-                        @else
-                            <x-plumber.logo-mark class="auth-card-brand__logo h-14 w-14 text-plumber-navy" aria-hidden="true" />
-                        @endif
+                        <img src="{{ asset($logoUrl) }}" alt="{{ $displayName }}" class="auth-card-brand__logo h-14 w-14 rounded-xl bg-white object-contain p-1 shadow-sm" width="56" height="56">
                         <p class="auth-card-brand__name">{{ $displayName }}</p>
+                        <p class="mt-0.5 text-xs font-medium tracking-wide text-plumber-steel">Zatkora Services · Taskin Lab</p>
                     </div>
                 @endif
                 {{ $slot }}
@@ -59,7 +56,7 @@
         </main>
 
         <footer class="auth-shell__footer px-4 py-4 text-center text-xs text-white sm:px-6 sm:py-6" role="contentinfo">
-            <p class="font-medium text-white drop-shadow-sm">© {{ date('Y') }} {{ $displayName }}</p>
+            <p class="font-medium text-white drop-shadow-sm">© {{ date('Y') }} Taskin Lab · Zatkora Services</p>
         </footer>
     </div>
 </body>

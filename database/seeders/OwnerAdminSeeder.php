@@ -19,17 +19,21 @@ class OwnerAdminSeeder extends Seeder
 
         AuthRoleProvisioner::seedStaffRoles();
 
+        $companyName = (string) config('app.name', 'Taskin Lab');
+        $settings = PlumberThemePreset::settings($companyName, 'تاسكين لاب', 'bn');
+        $settings['theme']['logo_url'] = 'images/services/logo.jpg';
+
         BusinessSetting::query()->firstOrCreate(
             ['id' => 1],
             [
-                'name' => 'Demo Plumbing Co',
-                'settings' => PlumberThemePreset::settings('Demo Plumbing Co', 'شركة السباكة التجريبية', 'bn'),
+                'name' => $companyName,
+                'settings' => $settings,
             ],
         );
 
         $branch = Branch::query()->firstOrCreate(
             ['code' => 'ruh-main'],
-            ['name' => 'Riyadh Service Center', 'name_ar' => 'مركز الرياض'],
+            ['name' => 'Taskin Lab Service Center', 'name_ar' => 'مركز خدمة تاسكين لاب'],
         );
 
         // Use updateOrCreate (not firstOrCreate) so that changing ADMIN_EMAIL /

@@ -3,6 +3,7 @@
 namespace App\Support\Themes;
 
 use App\Models\BusinessSetting;
+use Illuminate\Support\Str;
 
 class PlumberThemePreset
 {
@@ -15,12 +16,12 @@ class PlumberThemePreset
             'layout_key' => 'plumber',
             'logo_url' => null,
             'colors' => [
-                'navy' => '#0B1F3A',
-                'steel' => '#2D4A6F',
-                'sky' => '#E8F1FA',
-                'ice' => '#F4F8FC',
-                'safety' => '#E87722',
-                'accent' => '#1B8A8A',
+                'navy' => '#0F172A',
+                'steel' => '#334155',
+                'sky' => '#E0F2FE',
+                'ice' => '#F8FAFC',
+                'safety' => '#0D9488',
+                'accent' => '#6366F1',
                 'slate' => '#475569',
             ],
             'font' => 'Instrument Sans',
@@ -48,7 +49,7 @@ class PlumberThemePreset
      */
     public static function demoPlumberContent(string $nameEn, string $nameAr): array
     {
-        $contactSlug = str_replace('-', '', \Illuminate\Support\Str::slug($nameEn));
+        $contactSlug = str_replace('-', '', Str::slug($nameEn));
 
         return [
             'tagline_en' => 'Licensed plumbing & water systems across Riyadh',
