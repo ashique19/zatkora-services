@@ -51,7 +51,8 @@ it('shows dashboard action tiles for the owner in grid order', function () {
         ->assertDontSee(__('dashboard.tiles.subtitles.invoice_drafts'), false)
         ->assertDontSee('lifecycle=drafts', false)
         ->assertSee(__('dashboard.tiles.create_quotation'), false)
-        ->assertSee(__('dashboard.tiles.add_product'), false)
+        ->assertDontSee(__('dashboard.tiles.add_product'), false)
+        ->assertSee('Service-to-Cash Workflow', false)
         ->assertSee(__('dashboard.tiles.add_customer'), false)
         ->assertSee(__('dashboard.tiles.check_inventory'), false)
         ->assertSee(__('dashboard.tiles.record_purchase'), false)
@@ -60,7 +61,7 @@ it('shows dashboard action tiles for the owner in grid order', function () {
         ->assertSeeHtml('data-testid="admin-dashboard"')
         ->assertSeeHtml('dashboard-action-grid')
         ->assertSeeHtml('href="'.route('admin.invoices.issue', ['mode' => 'standard']).'"')
-        ->assertSeeHtml('create=product')
+        ->assertDontSeeHtml('create=product')
         ->assertSeeHtml('create=customer')
         ->assertSeeHtml('href="'.route('admin.stock.search').'"')
         ->assertSeeHtml('href="'.route('admin.purchases.create').'"')
@@ -114,8 +115,8 @@ it('renders bangla labels for dashboard action tiles', function () {
         ->withQueryParams(['locale' => 'bn'])
         ->test(AdminDashboard::class)
         ->assertSee('ইনভয়েস তৈরি', false)
-        ->assertSee('পণ্য যোগ', false)
-        ->assertSee(__('dashboard.tiles.subtitles.add_product', [], 'bn'), false);
+        ->assertDontSee('পণ্য যোগ', false)
+        ->assertSee(__('dashboard.tiles.create_quotation', [], 'bn'), false);
 });
 
 it('renders arabic labels for dashboard action tiles', function () {
@@ -124,7 +125,7 @@ it('renders arabic labels for dashboard action tiles', function () {
     Livewire::actingAs($this->owner, 'staff')
         ->test(AdminDashboard::class)
         ->assertSee('إنشاء فاتورة', false)
-        ->assertSee('إضافة منتج', false)
+        ->assertDontSee('إضافة منتج', false)
         ->assertSee(__('dashboard.tiles.subtitles.create_invoice', [], 'ar'), false);
 });
 

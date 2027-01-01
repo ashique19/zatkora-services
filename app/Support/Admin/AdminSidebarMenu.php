@@ -172,32 +172,6 @@ final class AdminSidebarMenu
                 ],
             ],
             [
-                'id' => 'products',
-                'type' => 'group',
-                'permissions' => ['inventory.view'],
-                'children' => [
-                    [
-                        'id' => 'all_products',
-                        'label_key' => 'all_products',
-                        'permissions' => ['inventory.view'],
-                        'route' => ['admin.catalog', ['tab' => 'products']],
-                    ],
-                    [
-                        'id' => 'categories',
-                        'label_key' => 'categories',
-                        'permissions' => ['inventory.view', 'staff.manage'],
-                        'permission_mode' => 'all',
-                        'route' => ['admin.catalog', ['tab' => 'categories']],
-                    ],
-                    [
-                        'id' => 'stock_management',
-                        'label_key' => 'stock_management',
-                        'permissions' => ['inventory.view'],
-                        'route' => self::stockRoute(),
-                    ],
-                ],
-            ],
-            [
                 'id' => 'customers',
                 'type' => 'link',
                 'label_key' => 'customers',

@@ -53,14 +53,6 @@ final class DashboardQuickActionTiles
                 'route' => [self::ROUTE_QUOTATIONS, []],
             ],
             [
-                'key' => 'add_product',
-                'emoji' => '📦',
-                'label' => __('dashboard.tiles.add_product'),
-                'subtitle' => __('dashboard.tiles.subtitles.add_product'),
-                'visible' => $user->can('inventory.view') && $user->can('staff.manage'),
-                'route' => ['admin.catalog', ['tab' => 'products', 'create' => 'product']],
-            ],
-            [
                 'key' => 'add_customer',
                 'emoji' => '👥',
                 'label' => __('dashboard.tiles.add_customer'),
