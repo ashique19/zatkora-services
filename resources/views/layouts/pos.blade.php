@@ -225,6 +225,10 @@
                 {{ $slot }}
             </main>
 
+            <footer class="border-t border-[var(--app-border)] px-4 py-3 text-center text-xs text-[var(--app-muted)]" role="contentinfo">
+                © {{ date('Y') }} zatkora.com
+            </footer>
+
         </div>
     @else
         <main class="app-content">{{ $slot }}</main>

@@ -59,7 +59,7 @@
         </main>
 
         <footer class="auth-shell__footer px-4 py-4 text-center text-xs text-white sm:px-6 sm:py-6" role="contentinfo">
-            <p class="font-medium text-white drop-shadow-sm">© {{ date('Y') }} {{ $displayName }} · Zatkora Services</p>
+            <p class="font-medium text-white drop-shadow-sm">© {{ date('Y') }} zatkora.com</p>
         </footer>
     </div>
 </body>
