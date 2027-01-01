@@ -191,31 +191,31 @@
                     @if ($adminSidebar)
                         <button
                             type="button"
-                            class="admin-theme-toggle shrink-0"
+                            class="admin-theme-toggle inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-slate-600 shadow-xs transition hover:border-teal-300 hover:text-teal-700"
                             @click="$store.adminTheme.toggle()"
                             :aria-pressed="($store.adminTheme.dark).toString()"
                             title="{{ __('admin_nav.theme_toggle') }}"
                         >
-                            <x-app.icon name="moon" class="h-5 w-5" x-show="! $store.adminTheme.dark" />
-                            <x-app.icon name="sun" class="h-5 w-5" x-show="$store.adminTheme.dark" x-cloak />
+                            <x-app.icon name="moon" class="h-4 w-4" x-show="! $store.adminTheme.dark" />
+                            <x-app.icon name="sun" class="h-4 w-4" x-show="$store.adminTheme.dark" x-cloak />
                         </button>
                     @endif
                     @if ($adminSidebar)
                         <a
                             href="{{ route('admin.profile') }}"
                             wire:navigate
-                            class="app-topbar__logout shrink-0 tap-action-muted min-h-10 px-2 sm:px-3"
+                            class="app-topbar__logout inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-teal-300 hover:text-teal-700"
                             title="{{ __('profile.open') }}"
                         >
-                            <x-app.icon name="user" class="h-5 w-5 shrink-0" />
-                            <span class="hidden text-xs sm:inline sm:text-sm">{{ __('profile.nav') }}</span>
+                            <x-app.icon name="user" class="h-4 w-4 shrink-0 text-slate-400" />
+                            <span class="hidden sm:inline">{{ __('profile.nav') }}</span>
                         </a>
                     @endif
                     <form method="POST" action="{{ route('admin.logout') }}" class="shrink-0">
                         @csrf
-                        <button type="submit" class="app-topbar__logout app-topbar__logout--compact">
-                            <x-app.icon name="logout" class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-                            <span class="text-xs sm:text-sm">{{ __('pos.logout') }}</span>
+                        <button type="submit" class="app-topbar__logout app-topbar__logout--compact inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700">
+                            <x-app.icon name="logout" class="h-4 w-4 shrink-0" />
+                            <span>{{ __('pos.logout') }}</span>
                         </button>
                     </form>
                 </div>

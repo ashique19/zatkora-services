@@ -31,41 +31,53 @@
 
     {{-- Top KPI Cards --}}
     <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Key Service Metrics">
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <a href="{{ \Illuminate\Support\Facades\Route::has('admin.reports') ? route('admin.reports') : '#' }}" class="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
             <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Today's Revenue</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-teal-700">Today's Revenue</p>
                 <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-sm text-teal-700">﷼</span>
             </div>
             <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">SAR {{ number_format($kpis['today_revenue'], 2) }}</p>
-            <p class="mt-1 text-xs text-slate-500">Daily service billing</p>
-        </div>
+            <p class="mt-1 flex items-center justify-between text-xs text-slate-500">
+                <span>Daily service billing</span>
+                <span class="font-semibold text-teal-600 opacity-0 transition group-hover:opacity-100" aria-hidden="true">→</span>
+            </p>
+        </a>
 
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <a href="{{ \Illuminate\Support\Facades\Route::has('admin.payments.dues') ? route('admin.payments.dues') : '#' }}" class="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
             <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Collected</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-teal-700">Total Collected</p>
                 <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-sm text-emerald-700">✓</span>
             </div>
             <p class="mt-3 text-2xl font-bold tracking-tight text-teal-700">SAR {{ number_format($kpis['collected_total'], 2) }}</p>
-            <p class="mt-1 text-xs text-slate-500">Cash, Mada, STC Pay &amp; Bank</p>
-        </div>
+            <p class="mt-1 flex items-center justify-between text-xs text-slate-500">
+                <span>Cash, Mada, STC Pay &amp; Bank</span>
+                <span class="font-semibold text-teal-600 opacity-0 transition group-hover:opacity-100" aria-hidden="true">→</span>
+            </p>
+        </a>
 
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <a href="{{ \Illuminate\Support\Facades\Route::has('admin.invoices') ? route('admin.invoices') : '#' }}" class="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
             <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Issued Invoices</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-teal-700">Issued Invoices</p>
                 <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-sm text-indigo-700">🧾</span>
             </div>
             <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">{{ $kpis['issued_invoices'] }}</p>
-            <p class="mt-1 text-xs text-slate-500">ZATCA &amp; Non-VAT documents</p>
-        </div>
+            <p class="mt-1 flex items-center justify-between text-xs text-slate-500">
+                <span>ZATCA &amp; Non-VAT documents</span>
+                <span class="font-semibold text-teal-600 opacity-0 transition group-hover:opacity-100" aria-hidden="true">→</span>
+            </p>
+        </a>
 
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+        <a href="{{ \Illuminate\Support\Facades\Route::has('admin.customers') ? route('admin.customers') : '#' }}" class="group block rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md">
             <div class="flex items-center justify-between">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Clients</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 group-hover:text-teal-700">Clients</p>
                 <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-sm text-amber-700">👥</span>
             </div>
             <p class="mt-3 text-2xl font-bold tracking-tight text-slate-900">{{ $kpis['customers_count'] }}</p>
-            <p class="mt-1 text-xs text-slate-500">{{ $kpis['vat_customers_count'] }} VAT-registered B2B</p>
-        </div>
+            <p class="mt-1 flex items-center justify-between text-xs text-slate-500">
+                <span>{{ $kpis['vat_customers_count'] }} VAT-registered B2B</span>
+                <span class="font-semibold text-teal-600 opacity-0 transition group-hover:opacity-100" aria-hidden="true">→</span>
+            </p>
+        </a>
     </section>
 
     {{-- Service-to-Cash Workflow Timeline --}}
