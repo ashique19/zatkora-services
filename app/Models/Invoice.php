@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\InvoiceDocumentType;
 use App\Enums\InvoiceStatus;
 use App\Exceptions\IssuedInvoiceImmutableException;
+use App\Support\Invoicing\ZHeartSubmissionOutcome;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,6 +18,7 @@ class Invoice extends Model
         'official_number',
         'document_type',
         'status',
+        'zatca_enabled',
         'branch_id',
         'referenced_invoice_id',
         'source_type',
@@ -37,6 +39,7 @@ class Invoice extends Model
         return [
             'document_type' => InvoiceDocumentType::class,
             'status' => InvoiceStatus::class,
+            'zatca_enabled' => 'boolean',
             'payload' => 'array',
             'zheart_seller' => 'array',
             'issued_at' => 'datetime',
@@ -148,16 +151,16 @@ class Invoice extends Model
 
     public function isSubmissionRetry(): bool
     {
-        return data_get($this->payload, 'zheart_outcome') === \App\Support\Invoicing\ZHeartSubmissionOutcome::RETRY;
+        return data_get($this->payload, 'zheart_outcome') === ZHeartSubmissionOutcome::RETRY;
     }
 
     public function isSubmissionRejected(): bool
     {
-        return data_get($this->payload, 'zheart_outcome') === \App\Support\Invoicing\ZHeartSubmissionOutcome::REJECTED;
+        return data_get($this->payload, 'zheart_outcome') === ZHeartSubmissionOutcome::REJECTED;
     }
 
     public function isSubmissionAccepted(): bool
     {
-        return data_get($this->payload, 'zheart_outcome') === \App\Support\Invoicing\ZHeartSubmissionOutcome::ACCEPTED;
+        return data_get($this->payload, 'zheart_outcome') === ZHeartSubmissionOutcome::ACCEPTED;
     }
 }

@@ -12,6 +12,7 @@ class Quotation extends Model
         'branch_id',
         'quotation_number',
         'invoice_mode',
+        'zatca_enabled',
         'validity_until',
         'payload',
         'converted_invoice_id',
@@ -21,6 +22,7 @@ class Quotation extends Model
     protected function casts(): array
     {
         return [
+            'zatca_enabled' => 'boolean',
             'payload' => 'array',
             'validity_until' => 'date',
         ];

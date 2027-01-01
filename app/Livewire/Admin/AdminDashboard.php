@@ -62,6 +62,51 @@ class AdminDashboard extends Component
         $customersCount = Customer::query()->count();
         $vatCustomersCount = Customer::query()->where('vat_registered', true)->count();
 
+        $series = collect($snapshot['recent_sales_series'] ?? [])->map(function (array $point): array {
+            $value = (float) ($point['gross_sales'] ?? $point['total'] ?? $point['value'] ?? 0);
+
+            return [
+                'label' => (string) ($point['label'] ?? $point['date'] ?? ''),
+                'value' => $value,
+            ];
+        })->values();
+
+        $maxSeriesValue = max(1.0, (float) $series->max('value'));
+        $chartBars = $series->map(fn (array $bar): array => [
+            'label' => $bar['label'],
+            'value' => $bar['value'],
+            'height' => (int) max(8, round(($bar['value'] / $maxSeriesValue) * 100)),
+        ])->all();
+
+        $recentInvoices = Invoice::query()
+            ->withoutGlobalScopes()
+            ->latest('id')
+            ->limit(5)
+            ->get()
+            ->map(function (Invoice $inv): array {
+                $payload = is_array($inv->payload) ? $inv->payload : [];
+                $buyerName = (string) (data_get($payload, 'buyer.name') ?: data_get($payload, 'customer_name') ?: 'Walk-in Client');
+                $buyerPhone = preg_replace('/\D+/', '', (string) (data_get($payload, 'buyer.phone') ?: ''));
+                $total = (float) (data_get($payload, 'totals.grand_total') ?? data_get($payload, 'totals.total_inc_vat') ?? 0);
+                $docNumber = (string) ($inv->official_number ?: $inv->document_number ?: ('#'.$inv->id));
+                $waMessage = rawurlencode("Hello {$buyerName}, here is your service document {$docNumber} for SAR ".number_format($total, 2).' from '.config('app.name', 'Taskin Lab').'.');
+                $waUrl = $buyerPhone !== '' ? "https://wa.me/{$buyerPhone}?text={$waMessage}" : "https://wa.me/?text={$waMessage}";
+
+                return [
+                    'id' => $inv->id,
+                    'number' => $docNumber,
+                    'buyer' => $buyerName,
+                    'status' => $inv->status instanceof InvoiceStatus ? $inv->status->value : (string) $inv->status,
+                    'zatca_enabled' => (bool) ($inv->zatca_enabled ?? true),
+                    'total' => $total,
+                    'whatsapp_url' => $waUrl,
+                ];
+            })->all();
+
+        $hijriDate = class_exists(\IntlDateFormatter::class)
+            ? (new \IntlDateFormatter('en_US@calendar=islamic-umalqura', \IntlDateFormatter::MEDIUM, \IntlDateFormatter::NONE, config('app.timezone'), \IntlDateFormatter::TRADITIONAL))->format(now())
+            : null;
+
         $pipelineSteps = [
             [
                 'step' => 1,
@@ -77,7 +122,7 @@ class AdminDashboard extends Component
             [
                 'step' => 2,
                 'title' => 'Invoice Generation',
-                'subtitle' => 'Convert approved jobs into B2B / B2C tax invoices',
+                'subtitle' => 'Convert approved jobs into B2B / B2C or Non-VAT invoices',
                 'metric' => $issuedInvoices.' issued',
                 'status' => $issuedInvoices > 0 ? 'active' : 'ready',
                 'href' => Route::has('admin.invoices.issue')
@@ -110,6 +155,9 @@ class AdminDashboard extends Component
         return view('livewire.admin.admin-dashboard', [
             'actionTiles' => DashboardQuickActionTiles::forUser($user, $this->business),
             'pipelineSteps' => $pipelineSteps,
+            'chartBars' => $chartBars,
+            'recentInvoices' => $recentInvoices,
+            'hijriDate' => $hijriDate,
             'kpis' => [
                 'today_revenue' => $todayRevenue,
                 'collected_total' => $collectedTotal,

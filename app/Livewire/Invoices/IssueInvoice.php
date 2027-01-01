@@ -58,6 +58,15 @@ class IssueInvoice extends Component
 
     public string $mode;
 
+    public bool $zatcaEnabled = true;
+
+    public function updatedZatcaEnabled(bool $enabled): void
+    {
+        foreach ($this->lines as $index => $row) {
+            $this->lines[$index]['vat_rate'] = $enabled ? '15' : '0';
+        }
+    }
+
     /**
      * @var list<array{
      *     name: string,
@@ -685,7 +694,7 @@ class IssueInvoice extends Component
                 name: $name !== '' ? $name : __('invoices.line_name'),
                 quantity: (float) ($row['quantity'] ?? 1),
                 unitPriceExVat: $unitPrice,
-                vatRate: (float) ($row['vat_rate'] ?? 0),
+                vatRate: $this->zatcaEnabled ? (float) ($row['vat_rate'] ?? 0) : 0.0,
                 discountExVat: $discountEx,
                 nameAr: filled($row['name_ar'] ?? null) ? (string) $row['name_ar'] : null,
             );

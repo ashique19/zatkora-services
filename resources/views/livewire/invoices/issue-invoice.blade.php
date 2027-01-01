@@ -47,6 +47,26 @@
 
         <div class="document-create-grid">
             <div class="document-create-main space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">ZATCA &amp; VAT (15%)</p>
+                        <p class="text-xs text-slate-500">
+                            @if ($zatcaEnabled)
+                                Enabled — 15% VAT and ZATCA compliance apply to this invoice.
+                            @else
+                                Disabled — all line items and totals are calculated excluding VAT (0%).
+                            @endif
+                        </p>
+                    </div>
+                    <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-800">
+                        <input
+                            type="checkbox"
+                            wire:model.live="zatcaEnabled"
+                            class="h-4 w-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
+                        >
+                        <span>{{ $zatcaEnabled ? 'ZATCA Enabled' : 'Non-VAT / Excl. VAT' }}</span>
+                    </label>
+                </div>
                 <div class="document-create-card">
                     <div class="document-create-card__body">
                         <div class="document-meta-grid">
