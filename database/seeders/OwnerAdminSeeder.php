@@ -20,7 +20,7 @@ class OwnerAdminSeeder extends Seeder
         AuthRoleProvisioner::seedStaffRoles();
 
         $companyName = (string) config('app.name', 'Taskin Lab');
-        $settings = PlumberThemePreset::settings($companyName, 'تاسكين لاب', 'bn');
+        $settings = PlumberThemePreset::settings($companyName, 'تاسكين لاب', 'en');
         $settings['theme']['logo_url'] = 'images/services/logo.jpg';
 
         BusinessSetting::query()->firstOrCreate(

@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 
 class PlumberThemePreset
 {
-    public static function settings(string $nameEn, string $nameAr, string $locale = 'bn'): array
+    public static function settings(string $nameEn, string $nameAr, string $locale = 'en'): array
     {
         $base = BusinessSetting::defaultSettings();
 
@@ -52,14 +52,14 @@ class PlumberThemePreset
         $contactSlug = str_replace('-', '', Str::slug($nameEn));
 
         return [
-            'tagline_en' => 'Licensed plumbing & water systems across Riyadh',
-            'tagline_ar' => 'سباكة مرخّصة وأنظمة مياه في الرياض',
-            'about_en' => "{$nameEn} provides residential and light commercial plumbing — leaks, heaters, drain clearing, and preventative maintenance. Our technicians arrive on time with clear quotes before work begins.",
-            'about_ar' => "تقدّم {$nameAr} خدمات سباكة للمنازل والمنشآت الصغيرة — تسريبات، سخانات، تسليك مجاري وصيانة وقائية. فنّيونا يلتزمون بالمواعيد مع عرض سعر واضح قبل البدء.",
+            'tagline_en' => 'Professional technical & facility services across Saudi Arabia',
+            'tagline_ar' => 'خدمات فنية وإدارة مرافق احترافية في المملكة العربية السعودية',
+            'about_en' => "{$nameEn} delivers reliable residential and commercial technical services — diagnostics, preventive maintenance, installations, and rapid callouts. Our certified team arrives on schedule with transparent SAR quotes before work begins.",
+            'about_ar' => "تقدّم {$nameAr} خدمات فنية موثوقة للمنازل والمنشآت التجارية — التشخيص، الصيانة الوقائية، التركيبات، وزيارات الطوارئ. فريقنا المعتمد يلتزم بالمواعيد مع عروض أسعار شفافة بالريال قبل بدء العمل.",
             'hours' => [
                 ['label_en' => 'Sat – Thu', 'label_ar' => 'السبت – الخميس', 'value_en' => '8:00 AM – 9:00 PM', 'value_ar' => '٨:٠٠ ص – ٩:٠٠ م'],
                 ['label_en' => 'Friday', 'label_ar' => 'الجمعة', 'value_en' => '2:00 PM – 9:00 PM', 'value_ar' => '٢:٠٠ م – ٩:٠٠ م'],
-                ['label_en' => 'Emergency line', 'label_ar' => 'طوارئ', 'value_en' => '24/7 dispatch', 'value_ar' => 'استقبال على مدار الساعة'],
+                ['label_en' => 'Priority dispatch', 'label_ar' => 'طوارئ', 'value_en' => '24/7 support', 'value_ar' => 'دعم على مدار الساعة'],
             ],
             'location' => [
                 'map_placeholder' => true,
@@ -72,12 +72,12 @@ class PlumberThemePreset
                 'email' => "service@{$contactSlug}.sa",
             ],
             'trust_points' => [
-                ['icon' => 'shield', 'title_en' => 'Licensed technicians', 'title_ar' => 'فنيون مرخّصون', 'body_en' => 'Municipal-compliant workmanship with photo documentation.', 'body_ar' => 'تنفيذ متوافق مع الأنظمة مع توثيق بالصور.'],
-                ['icon' => 'clock', 'title_en' => 'Same-day visits', 'title_ar' => 'زيارات في نفس اليوم', 'body_en' => 'Most jobs scheduled within 4 hours in Riyadh.', 'body_ar' => 'معظم الطلبات خلال ٤ ساعات داخل الرياض.'],
-                ['icon' => 'receipt', 'title_en' => 'Clear SAR pricing', 'title_ar' => 'أسعار واضحة بالريال', 'body_en' => 'Itemised quotes; VAT invoices available for businesses.', 'body_ar' => 'عروض أسعار مفصّلة وفواتير ضريبية للمنشآت.'],
+                ['icon' => 'shield', 'title_en' => 'Certified specialists', 'title_ar' => 'فنيون معتمدون', 'body_en' => 'Compliant workmanship with documented inspection reports.', 'body_ar' => 'تنفيذ متوافق مع المعايير مع تقارير فحص موثّقة.'],
+                ['icon' => 'clock', 'title_en' => 'Same-day dispatch', 'title_ar' => 'زيارات في نفس اليوم', 'body_en' => 'Most service requests scheduled within 4 hours in Riyadh.', 'body_ar' => 'معظم الطلبات خلال ٤ ساعات داخل الرياض.'],
+                ['icon' => 'receipt', 'title_en' => 'ZATCA-ready SAR pricing', 'title_ar' => 'أسعار واضحة بالريال', 'body_en' => 'Itemised quotes; ZATCA-compliant VAT invoices for B2B & B2C.', 'body_ar' => 'عروض أسعار مفصّلة وفواتير ضريبية متوافقة مع الزكاة والضريبة.'],
             ],
-            'materials_note_en' => 'Parts and small materials used on your visit are itemised on the job invoice—not listed as a public hardware catalog.',
-            'materials_note_ar' => 'القطع والمواد الصغيرة المستخدمة في الزيارة تُفصَّل في فاتورة العمل—وليست متجرًا عامًا للتجهيزات.',
+            'materials_note_en' => 'Parts and consumables used on your visit are itemised on the service invoice—not listed as a public retail catalog.',
+            'materials_note_ar' => 'القطع والمستهلكات المستخدمة في الزيارة تُفصَّل في فاتورة الخدمة—وليست متجرًا عامًا للتجهيزات.',
             'featured_services' => [
                 ['key' => 'leak-repair', 'badge_en' => 'Popular', 'badge_ar' => 'الأكثر طلباً'],
                 ['key' => 'drain-clear', 'badge_en' => 'Fast', 'badge_ar' => 'سريع'],
@@ -86,29 +86,29 @@ class PlumberThemePreset
             'service_categories' => [
                 [
                     'slug' => 'emergency',
-                    'name_en' => 'Emergency',
-                    'name_ar' => 'طوارئ',
+                    'name_en' => 'Consultation & Diagnostics',
+                    'name_ar' => 'الاستشارات والتشخيص',
                     'items' => [
-                        ['slug' => 'leak-repair', 'name_en' => 'Leak repair visit', 'name_ar' => 'زيارة إصلاح تسرب', 'desc_en' => 'Diagnose and patch active leaks', 'desc_ar' => 'تشخيص ومعالجة التسربات النشطة', 'price_sar' => 180.00],
-                        ['slug' => 'burst-pipe', 'name_en' => 'Burst pipe isolation', 'name_ar' => 'عزل أنبوب منفجر', 'desc_en' => 'Shut-off and temporary repair', 'desc_ar' => 'إغلاق المياه وإصلاح مؤقت', 'price_sar' => 250.00],
+                        ['slug' => 'leak-repair', 'name_en' => 'On-site technical assessment', 'name_ar' => 'تقييم فني ميداني', 'desc_en' => 'Full diagnostic inspection and action plan', 'desc_ar' => 'فحص تشخيصي شامل وخطة عمل', 'price_sar' => 150.00],
+                        ['slug' => 'burst-pipe', 'name_en' => 'Priority emergency callout', 'name_ar' => 'زيارة طوارئ عاجلة', 'desc_en' => 'Rapid response and fault isolation', 'desc_ar' => 'استجابة سريعة وعزل الأعطال', 'price_sar' => 260.00],
                     ],
                 ],
                 [
                     'slug' => 'maintenance',
-                    'name_en' => 'Maintenance',
-                    'name_ar' => 'صيانة',
+                    'name_en' => 'Preventive Maintenance',
+                    'name_ar' => 'الصيانة الوقائية',
                     'items' => [
-                        ['slug' => 'drain-clear', 'name_en' => 'Drain clearing', 'name_ar' => 'تسليك مجاري', 'desc_en' => 'Kitchen or bathroom line', 'desc_ar' => 'مطبخ أو حمّام', 'price_sar' => 140.00],
-                        ['slug' => 'fixture-service', 'name_en' => 'Fixture tune-up', 'name_ar' => 'صيانة تجهيزات', 'desc_en' => 'Taps, mixers, seals', 'desc_ar' => 'محابس ومفاصل وأختام', 'price_sar' => 95.00],
+                        ['slug' => 'drain-clear', 'name_en' => 'Scheduled preventive service', 'name_ar' => 'خدمة صيانة دورية', 'desc_en' => 'Routine inspection and servicing', 'desc_ar' => 'فحص وصيانة دورية شاملة', 'price_sar' => 180.00],
+                        ['slug' => 'fixture-service', 'name_en' => 'System calibration & tune-up', 'name_ar' => 'معايرة وضبط النظام', 'desc_en' => 'Performance testing and optimization', 'desc_ar' => 'اختبار الأداء وتحسين الكفاءة', 'price_sar' => 120.00],
                     ],
                 ],
                 [
                     'slug' => 'install',
-                    'name_en' => 'Installation',
-                    'name_ar' => 'تركيب',
+                    'name_en' => 'Installation & Setup',
+                    'name_ar' => 'التركيب والإعداد',
                     'items' => [
-                        ['slug' => 'water-heater', 'name_en' => 'Water heater install', 'name_ar' => 'تركيب سخان مياه', 'desc_en' => 'Supply and labour, standard unit', 'desc_ar' => 'توريد وتركيب وحدة قياسية', 'price_sar' => 420.00],
-                        ['slug' => 'filtration', 'name_en' => 'Filtration system', 'name_ar' => 'نظام تنقية', 'desc_en' => 'Under-sink carbon block', 'desc_ar' => 'فلتر تحت الحوض', 'price_sar' => 320.00],
+                        ['slug' => 'water-heater', 'name_en' => 'Standard equipment installation', 'name_ar' => 'تركيب معدات قياسي', 'desc_en' => 'Supply and labour, standard setup', 'desc_ar' => 'توريد وتركيب قياسي متكامل', 'price_sar' => 380.00],
+                        ['slug' => 'filtration', 'name_en' => 'Full system commissioning', 'name_ar' => 'تشغيل واعتماد النظام', 'desc_en' => 'End-to-end setup and handover', 'desc_ar' => 'إعداد وتشغيل وتسليم كامل', 'price_sar' => 450.00],
                     ],
                 ],
             ],
