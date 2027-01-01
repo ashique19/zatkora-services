@@ -32,16 +32,16 @@
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --color-plumber-navy: var(--plumber-navy, #0B1F3A);
-    --color-plumber-ice: var(--plumber-ice, #F4F8FC);
-    --color-plumber-safety: var(--plumber-safety, #E87722);
-    --color-plumber-sky: var(--plumber-sky, #E8F1FA);
-    --color-plumber-steel: var(--plumber-steel, #2D4A6F);
-    --color-plumber-accent: var(--plumber-accent, #1B8A8A);
+    --color-plumber-navy: var(--plumber-navy, #0F172A);
+    --color-plumber-ice: var(--plumber-ice, #F8FAFC);
+    --color-plumber-safety: var(--plumber-safety, #0D9488);
+    --color-plumber-sky: var(--plumber-sky, #E0F2FE);
+    --color-plumber-steel: var(--plumber-steel, #334155);
+    --color-plumber-accent: var(--plumber-accent, #6366F1);
     --color-plumber-slate: var(--plumber-slate, #475569);
-    --color-app-text: var(--app-text, #0B1F3A);
-    --color-app-bg: var(--app-bg, #F4F8FC);
-    --color-app-accent: var(--app-accent, #E87722);
+    --color-app-text: var(--app-text, #0F172A);
+    --color-app-bg: var(--app-bg, #F8FAFC);
+    --color-app-accent: var(--app-accent, #0D9488);
 }
 
 @layer components {

@@ -1,11 +1,11 @@
 @layer base {
     html.admin-app {
-        --theme-accent: #0f5c6e;
+        --theme-accent: #0d9488;
         --theme-accent-soft: color-mix(in srgb, var(--theme-accent) 14%, #fff);
-        --theme-amber: #f59e0b;
-        --theme-amber-soft: color-mix(in srgb, var(--theme-amber) 16%, #fff);
+        --theme-amber: #0d9488;
+        --theme-amber-soft: color-mix(in srgb, var(--theme-amber) 14%, #fff);
         --theme-radius-card: 1rem;
-        --theme-shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -8px rgb(15 23 42 / 0.12);
+        --theme-shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -10px rgb(15 23 42 / 0.10);
         --theme-motion: 180ms ease-out;
     }
 
@@ -17,7 +17,7 @@
         --app-muted: #64748b;
         --app-accent: var(--theme-accent);
         --app-shadow: var(--theme-shadow-card);
-        --plumber-safety: var(--theme-amber);
+        --plumber-safety: var(--theme-accent);
     }
 
     html.admin-app.admin-theme-dark .app-shell {

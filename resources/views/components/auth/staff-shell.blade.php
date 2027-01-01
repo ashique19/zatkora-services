@@ -3,6 +3,9 @@
     $locale = app()->getLocale();
     $dir = config("locales.supported.{$locale}.dir", 'ltr');
     $displayName = \App\Support\BusinessSettingDisplayName::for($business, $locale);
+    if ($displayName === '' || strcasecmp($displayName, 'Demo Plumbing Co') === 0) {
+        $displayName = (string) config('app.name', 'Taskin Lab');
+    }
     $colors = $business->themeColors();
     $logoUrl = data_get($business->settings, 'theme.logo_url') ?: 'images/services/logo.jpg';
     $hero = asset('images/services/login-bg.jpg');
@@ -10,12 +13,12 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', $locale) }}" dir="{{ $dir }}" class="scroll-smooth"
       style="
-        --plumber-navy: {{ $colors['navy'] ?? '#0B1F3A' }};
-        --plumber-steel: {{ $colors['steel'] ?? '#2D4A6F' }};
-        --plumber-sky: {{ $colors['sky'] ?? '#E8F1FA' }};
-        --plumber-ice: {{ $colors['ice'] ?? '#F4F8FC' }};
-        --plumber-safety: {{ $colors['safety'] ?? '#E87722' }};
-        --plumber-accent: {{ $colors['accent'] ?? '#1B8A8A' }};
+        --plumber-navy: {{ $colors['navy'] ?? '#0F172A' }};
+        --plumber-steel: {{ $colors['steel'] ?? '#334155' }};
+        --plumber-sky: {{ $colors['sky'] ?? '#E0F2FE' }};
+        --plumber-ice: {{ $colors['ice'] ?? '#F8FAFC' }};
+        --plumber-safety: {{ $colors['safety'] ?? '#0D9488' }};
+        --plumber-accent: {{ $colors['accent'] ?? '#6366F1' }};
         --plumber-slate: {{ $colors['slate'] ?? '#475569' }};
       ">
 <head>
@@ -48,7 +51,7 @@
                     <div class="auth-card-brand mb-5 sm:mb-6">
                         <img src="{{ asset($logoUrl) }}" alt="{{ $displayName }}" class="auth-card-brand__logo h-14 w-14 rounded-xl bg-white object-contain p-1 shadow-sm" width="56" height="56">
                         <p class="auth-card-brand__name">{{ $displayName }}</p>
-                        <p class="mt-0.5 text-xs font-medium tracking-wide text-plumber-steel">Zatkora Services · Taskin Lab</p>
+                        <p class="mt-0.5 text-xs font-medium tracking-wide text-plumber-steel">Zatkora Services</p>
                     </div>
                 @endif
                 {{ $slot }}
@@ -56,7 +59,7 @@
         </main>
 
         <footer class="auth-shell__footer px-4 py-4 text-center text-xs text-white sm:px-6 sm:py-6" role="contentinfo">
-            <p class="font-medium text-white drop-shadow-sm">© {{ date('Y') }} Taskin Lab · Zatkora Services</p>
+            <p class="font-medium text-white drop-shadow-sm">© {{ date('Y') }} {{ $displayName }} · Zatkora Services</p>
         </footer>
     </div>
 </body>

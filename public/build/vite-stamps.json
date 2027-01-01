@@ -10,9 +10,9 @@
         "outputSha256": "408f701687894c7db2ccd6676403c7dea1014c0dc8959a185041f4ad64deb15e"
     },
     "resources/css/app.css": {
-        "output": "assets/app-B6HK3zGu.css",
-        "sourceSha256": "ede9d1cb14b4b54ddf7463f049edab637ae272191996449ab292992c0f86cfb2",
-        "outputSha256": "42bb196483ac68ac334256840a937131387657b36ef3a9527491728a6bfe1fd8"
+        "output": "assets/app-CC2F3bzr.css",
+        "sourceSha256": "03c6be9bb1884ef993d2151992c073d1bdc704233f0a74b8e6e0cf67c7fb5b94",
+        "outputSha256": "6348facc5fc1995a561ed658cece795eb935bb2cb14e3ab572225e7ebd6aff61"
     },
     "resources/css/error-pages.css": {
         "output": "assets/error-pages-Z7snqgLZ.css",
