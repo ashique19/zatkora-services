@@ -316,6 +316,8 @@ class ManageQuotation extends Component
         $this->quotationId = $quotation->id;
         $this->displayQuotationNumber = $quotation->quotation_number;
 
+        $quotation->forceFill(['zatca_enabled' => $this->zatcaEnabled])->save();
+
         if ($successKey !== null) {
             $this->toastSuccess(__($successKey, ['number' => $quotation->quotation_number]));
         }
@@ -430,7 +432,7 @@ class ManageQuotation extends Component
             'documentNumberLabel' => $this->displayQuotationNumber,
         ])->layout('layouts.pos', [
             'pageTitle' => $isEdit ? __('quotations.edit_title') : __('quotations.create_title'),
-      ]);
+        ]);
     }
 
     /**

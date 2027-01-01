@@ -248,7 +248,7 @@ final class InvoicePrintPresenter
             'receipt_number' => $meta['receipt_number'],
             'branch' => $meta['branch'],
             'document_kind' => 'invoice',
-            'show_qr' => ! $draftPreview && (($isSimplified && $qr !== null) || (! $isSimplified && $cleared && $qrSigned !== null)),
+            'show_qr' => ($invoice->zatca_enabled ?? true) && ! $draftPreview && (($isSimplified && $qr !== null) || (! $isSimplified && $cleared && $qrSigned !== null)),
             'issue_datetime' => $issueDatetimePrint,
             'credit_details' => $creditDetails,
         ];
