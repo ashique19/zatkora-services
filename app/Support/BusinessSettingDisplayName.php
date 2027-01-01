@@ -20,9 +20,15 @@ final class BusinessSettingDisplayName
             return (string) $brand['display_name_bn'];
         }
 
-        return $useRtlName
+        $name = $useRtlName
             ? (string) ($brand['display_name_ar'] ?? $legal['name_ar'] ?? $business->name)
             : (string) ($brand['display_name_en'] ?? $legal['name_en'] ?? $business->name);
+
+        if (trim($name) === '' || strcasecmp(trim($name), 'Demo Plumbing Co') === 0 || trim($name) === 'شركة السباكة التجريبية') {
+            return (string) config('app.name', 'Taskin Lab');
+        }
+
+        return $name;
     }
 
     public static function usesRtlName(?string $locale = null): bool
